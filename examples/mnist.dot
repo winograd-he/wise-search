@@ -1,0 +1,31 @@
+digraph {
+    node [shape=record];
+
+    x [label="{shape=(64, 1, 28, 28) | logical=(C=1, H=32, W=32) | real=(C=1, H=28, W=28) | min=-0.42, max=2.82 | batchsize=(1, 1, 64), tilesize=(4, 4), gap=(1, 1) | exec=7, level=7| cost=0}"];
+    conv1__core [label="{shape=(64, 32, 28, 28) | logical=(C=32, H=32, W=32) | real=(C=32, H=28, W=28) | min=-2.15, max=1.93 | batchsize=(1, 1, 64), tilesize=(4, 4), gap=(1, 1)| method=DiagMethod.TOEPLITZ | exec=7, level=6| cost=924672}"];
+    conv1 [label="{shape=(64, 32, 28, 28) | logical=(C=32, H=32, W=32) | real=(C=32, H=28, W=28) | min=-2.11, max=1.94 | batchsize=(1, 1, 64), tilesize=(4, 4), gap=(1, 1) | exec=6, level=6| cost=1536}"];
+    act1 [label="{shape=(64, 32, 28, 28) | logical=(C=32, H=32, W=32) | real=(C=32, H=28, W=28) | min=0.00, max=4.47 | batchsize=(1, 1, 64), tilesize=(4, 4), gap=(1, 1) | exec=6, level=5| cost=400}"];
+    pool1 [label="{shape=(64, 32, 14, 14) | logical=(C=32, H=16, W=16) | real=(C=32, H=14, W=14) | min=0.00, max=2.33 | batchsize=(1, 1, 64), tilesize=(2, 2), gap=(1, 1)| method=DiagMethod.AVGPOOLADD | exec=5, level=5| cost=320}"];
+    conv2__core [label="{shape=(64, 64, 14, 14) | logical=(C=64, H=16, W=16) | real=(C=64, H=14, W=14) | min=-3.18, max=2.42 | batchsize=(1, 1, 64), tilesize=(2, 2), gap=(1, 1)| method=DiagMethod.WINOGRAD2233 | exec=5, level=4| cost=3084000}"];
+    conv2 [label="{shape=(64, 64, 14, 14) | logical=(C=64, H=16, W=16) | real=(C=64, H=14, W=14) | min=-3.19, max=2.50 | batchsize=(1, 1, 64), tilesize=(2, 2), gap=(1, 1) | exec=4, level=4| cost=512}"];
+    act2 [label="{shape=(64, 64, 14, 14) | logical=(C=64, H=16, W=16) | real=(C=64, H=14, W=14) | min=0.00, max=10.19 | batchsize=(1, 1, 64), tilesize=(2, 2), gap=(1, 1) | exec=4, level=3| cost=280}"];
+    pool2 [label="{shape=(64, 64, 7, 7) | logical=(C=64, H=8, W=8) | real=(C=64, H=7, W=7) | min=0.00, max=4.42 | batchsize=(1, 1, 64), tilesize=(1, 1), gap=(1, 1)| method=DiagMethod.AVGPOOLADD | exec=3, level=3| cost=96}"];
+    fc1__core [label="{shape=(64, 196) | logical=(C=196, H=1, W=1) | real=(C=196, H=1, W=1) | min=-6.65, max=8.02 | batchsize=(1, 1, 64), tilesize=(1, 1), gap=(1, 1)| method=DiagMethod.FC | exec=3, level=2| cost=988090}"];
+    fc1 [label="{shape=(64, 196) | logical=(C=196, H=1, W=1) | real=(C=196, H=1, W=1) | min=-6.70, max=7.98 | batchsize=(1, 1, 64), tilesize=(1, 1), gap=(1, 1) | exec=2, level=2| cost=4}"];
+    act3 [label="{shape=(64, 196) | logical=(C=196, H=1, W=1) | real=(C=196, H=1, W=1) | min=0.00, max=63.60 | batchsize=(1, 1, 64), tilesize=(1, 1), gap=(1, 1) | exec=2, level=1| cost=160}"];
+    fc2__core [label="{shape=(64, 10) | logical=(C=10, H=1, W=1) | real=(C=10, H=1, W=1) | min=-39.60, max=35.86 | batchsize=(1, 1, 64), tilesize=(1, 1), gap=(1, 1)| method=DiagMethod.FC | exec=1, level=0| cost=2834}"];
+    fc2 [label="{shape=(64, 10) | logical=(C=10, H=1, W=1) | real=(C=10, H=1, W=1) | min=-39.62, max=35.86 | batchsize=(1, 1, 64), tilesize=(1, 1), gap=(1, 1) | exec=0, level=0| cost=1}"];
+    x -> conv1__core [label="conv2d (levels=1)"];
+    conv1__core -> conv1 [label="bias_add (levels=0)"];
+    conv1 -> act1 [label="poly (levels=1)"];
+    act1 -> pool1 [label="avgpool2d (levels=0)"];
+    pool1 -> conv2__core [label="conv2d (levels=1)"];
+    conv2__core -> conv2 [label="bias_add (levels=0)"];
+    conv2 -> act2 [label="poly (levels=1)"];
+    act2 -> pool2 [label="avgpool2d (levels=0)"];
+    pool2 -> fc1__core [label="linear (levels=1)"];
+    fc1__core -> fc1 [label="bias_add (levels=0)"];
+    fc1 -> act3 [label="poly (levels=1)"];
+    act3 -> fc2__core [label="linear (levels=1)"];
+    fc2__core -> fc2 [label="bias_add (levels=0)"];
+}

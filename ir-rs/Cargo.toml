@@ -1,0 +1,23 @@
+[package]
+name = "ir-rs"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+name = "toeplitz_num_diags_rs"
+crate-type = ["cdylib"]
+
+[dependencies]
+rayon = "1"
+
+[dependencies.pyo3]
+version = "0.28.2"
+features = ["abi3-py38"]
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+overflow-checks = false
+debug = false
+

@@ -1,0 +1,51 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*.pyd
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pyre/
+.hypothesis/
+.ipynb_checkpoints/
+
+# Python environments and local tool state
+.venv/
+venv/
+.python-version
+.direnv/
+.envrc
+.env
+.env.*
+!.env.example
+
+# Python packaging and coverage outputs
+build/
+dist/
+*.egg-info/
+.coverage
+.coverage.*
+htmlcov/
+pip-wheel-metadata/
+
+# Rust build outputs
+target/
+
+# Editor and OS noise
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs
+*.log
+
+# data
+compilation-artifacts/
+data/
+
+.codex
+
+temp/
